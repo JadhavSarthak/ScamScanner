@@ -43,6 +43,8 @@ def _get_dossier_dir() -> Path:
 
 def resolve_safe_dossier_path(filename: str) -> Path:
     """Prevent path traversal by enforcing basename resolution inside PDF_OUTPUT_DIR."""
+    if not filename or "/" in filename or "\\" in filename or ".." in filename:
+        raise ValueError("Invalid dossier filename.")
     safe_name = Path(filename).name
     if not safe_name or safe_name != filename:
         raise ValueError("Invalid dossier filename.")
