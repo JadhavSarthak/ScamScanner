@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+*.db
+*.sqlite3
+*.log
+generated_dossiers/
+evidence_object_storage/
+ml/datasets/synthetic/*.csv
+.pytest_cache/
+htmlcov/
+.coverage

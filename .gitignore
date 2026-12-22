@@ -1,0 +1,25 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Secrets & Environment
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Local Databases, Logs & Generated Runtime Files
+*.db
+*.sqlite3
+*.log
+backend/generated_dossiers/
+backend/evidence_object_storage/
+
+# Large Synthetic ML Datasets (regenerate via ml/training/generate_synthetic_data.py)
+backend/ml/datasets/synthetic/*.csv

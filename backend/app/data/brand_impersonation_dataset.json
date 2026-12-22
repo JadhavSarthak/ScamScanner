@@ -1,0 +1,125 @@
+{
+  "dataset_version": "1.0.0",
+  "brands": [
+    {
+      "brand_id": "BANK_SBI",
+      "official_brand_name": "State Bank of India",
+      "recognized_aliases": ["sbi", "statebank", "onlinesbi", "yonosbi"],
+      "category": "bank",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "BANK_HDFC",
+      "official_brand_name": "HDFC Bank",
+      "recognized_aliases": ["hdfc", "hdfcbank"],
+      "category": "bank",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "BANK_ICICI",
+      "official_brand_name": "ICICI Bank",
+      "recognized_aliases": ["icici", "icicibank", "imobile"],
+      "category": "bank",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "BANK_AXIS",
+      "official_brand_name": "Axis Bank",
+      "recognized_aliases": ["axis", "axisbank"],
+      "category": "bank",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "PAY_PAYTM",
+      "official_brand_name": "Paytm",
+      "recognized_aliases": ["paytm", "one97"],
+      "category": "payment_app",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "PAY_PHONEPE",
+      "official_brand_name": "PhonePe",
+      "recognized_aliases": ["phonepe"],
+      "category": "payment_app",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "PAY_GPAY",
+      "official_brand_name": "Google Pay",
+      "recognized_aliases": ["gpay", "googlepay"],
+      "category": "payment_app",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "UTIL_BESCOM",
+      "official_brand_name": "BESCOM",
+      "recognized_aliases": ["bescom"],
+      "category": "utility",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "UTIL_MSEDCL",
+      "official_brand_name": "MSEDCL Mahavitaran",
+      "recognized_aliases": ["msedcl", "mahavitaran"],
+      "category": "utility",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "UTIL_TATAPOWER",
+      "official_brand_name": "Tata Power",
+      "recognized_aliases": ["tatapower"],
+      "category": "utility",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "ECOM_AMAZON",
+      "official_brand_name": "Amazon India",
+      "recognized_aliases": ["amazon", "amazonpay"],
+      "category": "ecommerce",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "ECOM_FLIPKART",
+      "official_brand_name": "Flipkart",
+      "recognized_aliases": ["flipkart"],
+      "category": "ecommerce",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "GOV_UIDAI",
+      "official_brand_name": "UIDAI Aadhaar",
+      "recognized_aliases": ["uidai", "aadhaar"],
+      "category": "government",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "GOV_IRCTC",
+      "official_brand_name": "IRCTC",
+      "recognized_aliases": ["irctc"],
+      "category": "government",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    },
+    {
+      "brand_id": "GOV_NPCI",
+      "official_brand_name": "NPCI",
+      "recognized_aliases": ["npci", "bhim"],
+      "category": "government",
+      "source": "curated_dev_dataset",
+      "last_updated": "2026-12-22"
+    }
+  ]
+}

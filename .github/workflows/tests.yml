@@ -1,0 +1,42 @@
+name: ScamScanner Backend CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check Python syntax and FastAPI import consistency
+        run: |
+          python -m compileall -q app scripts tests
+          python -c "from app.main import app; print('OpenAPI paths:', len(app.openapi()['paths']))"
+
+      - name: Run automated test suite (isolated DB, offline Redis fallback, mocked Gemini)
+        env:
+          ENVIRONMENT: development
+          GEMINI_ENABLED: "false"
+          REQUIRE_API_KEY: "false"
+        run: |
+          pytest -v
