@@ -1,0 +1,177 @@
+{
+  "model_name": "upi_fraud_lightgbm_onnx",
+  "trained_at_utc": "2026-12-22T14:45:45.967617+00:00",
+  "feature_names": [
+    "amount",
+    "is_new_vpa",
+    "vpa_brand_similarity_score",
+    "is_collect_or_mandate",
+    "intent_source_risk",
+    "txns_last_60s",
+    "unique_receivers_60s",
+    "passthrough_delta_sec",
+    "is_odd_hour",
+    "sim_changed_24h",
+    "is_new_device",
+    "is_verified_merchant"
+  ],
+  "n_features": 12,
+  "best_iteration": 393,
+  "thresholds": {
+    "low_risk_max": 0.4,
+    "high_risk_min": 0.75
+  },
+  "dataset": {
+    "path": "C:\\Users\\Pranav\\Desktop\\ScamScanner\\backend\\ml_training\\data\\synthetic_upi_transactions.csv",
+    "total_rows": 100000,
+    "train_rows": 70000,
+    "val_rows": 15000,
+    "test_rows": 15000,
+    "fraud_rate": 0.1472
+  },
+  "metrics_test": {
+    "roc_auc": 0.9711,
+    "pr_auc": 0.954,
+    "brier_score": 0.0147,
+    "thresholds": {
+      "low_tier_0.40": {
+        "threshold": 0.4,
+        "precision": 0.9608,
+        "recall": 0.9207,
+        "f1": 0.9403,
+        "fpr": 0.0065,
+        "tp": 2033,
+        "fp": 83,
+        "tn": 12709,
+        "fn": 175
+      },
+      "high_tier_0.75": {
+        "threshold": 0.75,
+        "precision": 0.9841,
+        "recall": 0.8949,
+        "f1": 0.9374,
+        "fpr": 0.0025,
+        "tp": 1976,
+        "fp": 32,
+        "tn": 12760,
+        "fn": 232
+      }
+    }
+  },
+  "scenario_tier_breakdown_test": {
+    "brand_homoglyph": {
+      "count": 474,
+      "mean_score": 0.9735,
+      "pct_low": 0.4,
+      "pct_medium": 2.1,
+      "pct_high": 97.5
+    },
+    "digital_arrest": {
+      "count": 357,
+      "mean_score": 0.9801,
+      "pct_low": 0.3,
+      "pct_medium": 0.8,
+      "pct_high": 98.9
+    },
+    "legit_chat_or_browser": {
+      "count": 1676,
+      "mean_score": 0.0464,
+      "pct_low": 97.4,
+      "pct_medium": 1.8,
+      "pct_high": 0.8
+    },
+    "legit_high_value": {
+      "count": 1235,
+      "mean_score": 0.0212,
+      "pct_low": 99.2,
+      "pct_medium": 0.7,
+      "pct_high": 0.1
+    },
+    "legit_late_night": {
+      "count": 753,
+      "mean_score": 0.0135,
+      "pct_low": 99.9,
+      "pct_medium": 0.1,
+      "pct_high": 0.0
+    },
+    "legit_new_device": {
+      "count": 752,
+      "mean_score": 0.0178,
+      "pct_low": 99.7,
+      "pct_medium": 0.3,
+      "pct_high": 0.0
+    },
+    "legit_small_burst": {
+      "count": 769,
+      "mean_score": 0.0123,
+      "pct_low": 99.9,
+      "pct_medium": 0.1,
+      "pct_high": 0.0
+    },
+    "mule_hopping": {
+      "count": 306,
+      "mean_score": 0.9916,
+      "pct_low": 0.0,
+      "pct_medium": 0.0,
+      "pct_high": 100.0
+    },
+    "normal_p2p": {
+      "count": 4448,
+      "mean_score": 0.0147,
+      "pct_low": 99.8,
+      "pct_medium": 0.2,
+      "pct_high": 0.0
+    },
+    "rogue_collect_mandate": {
+      "count": 461,
+      "mean_score": 0.9324,
+      "pct_low": 2.0,
+      "pct_medium": 3.5,
+      "pct_high": 94.6
+    },
+    "sim_swap_takeover": {
+      "count": 285,
+      "mean_score": 0.9728,
+      "pct_low": 0.0,
+      "pct_medium": 1.1,
+      "pct_high": 98.9
+    },
+    "stealth_mixed_fraud": {
+      "count": 232,
+      "mean_score": 0.7469,
+      "pct_low": 22.0,
+      "pct_medium": 11.2,
+      "pct_high": 66.8
+    },
+    "verified_merchant": {
+      "count": 3252,
+      "mean_score": 0.0099,
+      "pct_low": 100.0,
+      "pct_medium": 0.0,
+      "pct_high": 0.0
+    }
+  },
+  "feature_importance_gain": {
+    "intent_source_risk": 0.3012,
+    "passthrough_delta_sec": 0.1803,
+    "is_new_vpa": 0.1059,
+    "is_verified_merchant": 0.0938,
+    "vpa_brand_similarity_score": 0.091,
+    "is_collect_or_mandate": 0.0881,
+    "amount": 0.0742,
+    "unique_receivers_60s": 0.0291,
+    "sim_changed_24h": 0.0239,
+    "txns_last_60s": 0.0065,
+    "is_new_device": 0.0033,
+    "is_odd_hour": 0.0027
+  },
+  "onnx_parity_max_abs_diff": 3.5e-07,
+  "onnx_latency_single_sample": {
+    "runs": 1000,
+    "mean_ms": 0.0584,
+    "p50_ms": 0.0569,
+    "p95_ms": 0.0706,
+    "p99_ms": 0.1094,
+    "max_ms": 0.2037
+  }
+}

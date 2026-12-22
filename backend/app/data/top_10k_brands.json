@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "description": "Curated seed list of high-value Indian brands, banks, utilities, couriers, and government/law-enforcement entities frequently impersonated in UPI phishing, KYC, electricity-bill, and Digital Arrest scams.",
+    "note": "Expand with full Top 10,000 Indian brand registry before production deployment."
+  },
+  "categories": {
+    "banks": [
+      "sbi", "statebankofindia", "statebank", "yono", "yonosbi", "onlinesbi",
+      "hdfc", "hdfcbank", "payzapp", "icici", "icicibank", "imobile",
+      "axis", "axisbank", "kotak", "kotakbank", "kotak811", "pnb", "punjabnationalbank",
+      "bob", "bankofbaroda", "canara", "canarabank", "unionbank", "unionbankofindia",
+      "indianbank", "boi", "bankofindia", "idfc", "idfcfirst", "idfcfirstbank",
+      "indusind", "indusindbank", "yesbank", "federalbank", "rbl", "rblbank",
+      "bandhan", "bandhanbank", "au", "aubank", "ausmallfinance", "iob", "centralbank",
+      "ucobank", "jkbank", "southindianbank", "karurvysya", "kvb", "dbs", "hsbc",
+      "citibank", "standardchartered", "scb", "equitas", "ujjivan", "fino", "airtelbank",
+      "ippb", "indiapostpaymentsbank", "jiopaymentsbank", "paytmpaymentsbank"
+    ],
+    "upi_and_fintech": [
+      "npci", "bhim", "bhimupi", "phonepe", "gpay", "googlepay", "paytm", "cred",
+      "amazonpay", "mobikwik", "freecharge", "bharatpe", "razorpay", "cashfree",
+      "payu", "billdesk", "ccavenue", "slice", "jupiter", "fi", "fimoney", "niyo",
+      "groww", "zerodha", "upstox", "angelone", "navi", "bajajfinserv", "bajajfinance",
+      "tatacapital", "mahindrafinance", "hdb", "muthoot", "manappuram", "lendingkart",
+      "kreditbee", "lazypay", "simpl", "zestmoney", "pine", "pinelabs", "juspay",
+      "supermoney", "famapp", "fampay", "whatsappay"
+    ],
+    "utilities_electricity_gas_water": [
+      "bescom", "mescom", "hescom", "gescom", "cesc", "cescmysore", "cesckolkata",
+      "tatapower", "adanipower", "adanielectricity", "msedcl", "mahavitaran", "mahadiscom",
+      "bses", "bsesrajdhani", "bsesyamuna", "tpddl", "ndmc", "uppcl", "dhbvn", "uhbvn",
+      "pspcl", "jvvnl", "avvnl", "jdvvnl", "ugvcl", "mgvcl", "dgvcl", "pgvcl", "torrentpower",
+      "tangedco", "tneb", "tsspdcl", "tsnpdcl", "apspdcl", "apepdcl", "kseb", "wbsedcl",
+      "nbpdcl", "sbpdcl", "jbvnl", "mpcz", "mppkvvcl", "mpwz", "cspdcl", "upcl", "hpseb",
+      "jkpdd", "ped", "igl", "mgl", "mahanagargas", "indraprasthagas", "adanigas", "gail",
+      "gujaratgas", "hpgas", "indane", "bharatgas", "hpcl", "bpcl", "iocl", "bwssb",
+      "djb", "delhijalboard", "hmwssb", "cmwssb", "bmcwater", "mcgm"
+    ],
+    "government_and_digital_arrest": [
+      "gov", "nic", "india", "uidai", "aadhaar", "aadhar", "epfo", "epfindia", "esic",
+      "incometax", "incometaxindia", "efiling", "nsdl", "protean", "utiitsl", "pancard",
+      "passport", "passportseva", "parivahan", "vahan", "sarathi", "echallan", "mparivahan",
+      "fastag", "ihmcl", "nhai", "digilocker", "umang", "gst", "gstn", "cbdt", "cbic",
+      "customs", "indiancustoms", "cbi", "enforcementdirectorate", "ed", "ncb",
+      "cybercrime", "i4c", "mha", "police", "delhipolice", "mumbaipolice", "bengalurupolice",
+      "rbi", "reservebank", "sebi", "irdai", "trai", "dot", "sancharsaathi", "pmkisan",
+      "ayushman", "cowin", "irctc", "indianrailways", "railmadad", "indiapost", "rto"
+    ],
+    "ecommerce_and_retail": [
+      "amazon", "amazonin", "flipkart", "myntra", "ajio", "meesho", "nykaa", "tatacliq",
+      "tataneu", "jiomart", "relianceretail", "reliancedigital", "croma", "vijaysales",
+      "snapdeal", "shopclues", "firstcry", "lenskart", "pepperfry", "urbanladder",
+      "ikea", "decathlon", "bigbasket", "bbdaily", "blinkit", "zepto", "instamart",
+      "dmart", "dmartready", "spencers", "more", "apollopharmacy", "pharmeasy", "1mg",
+      "tata1mg", "netmeds", "medplus", "myntrarefund", "olx", "quikr", "cars24", "spinny"
+    ],
+    "courier_and_logistics": [
+      "delhivery", "bluedart", "dtdc", "fedex", "dhl", "ecomexpress", "xpressbees",
+      "shadowfax", "ekart", "shiprocket", "indiapost", "speedpost", "gati", "safexpress",
+      "tci", "porter", "borzo", "dunzo", "professionalcourier", "trackon"
+    ],
+    "telecom_and_broadband": [
+      "jio", "reliancejio", "jiofiber", "airtel", "bhartiairtel", "airtelxstream",
+      "vi", "vodafone", "vodafoneidea", "bsnl", "mtnl", "actfibernet", "act",
+      "tataplay", "tataplayfiber", "tatasky", "dishtv", "d2h", "hathway", "tikona",
+      "excitel", "youbroadband"
+    ],
+    "travel_and_mobility": [
+      "makemytrip", "mmt", "goibibo", "cleartrip", "yatra", "easemytrip", "ixigo",
+      "agoda", "booking", "airbnb", "oyo", "oyorooms", "redbus", "abhibus", "indigo",
+      "goindigo", "airindia", "vistara", "spicejet", "akasaair", "uber", "ola",
+      "olacabs", "rapido", "nammayatri", "blusmart", "zoomcar", "revv"
+    ],
+    "food_and_entertainment": [
+      "swiggy", "zomato", "dominos", "pizzahut", "mcdonalds", "kfc", "burgerking",
+      "starbucks", "barbequenation", "bookmyshow", "district", "paytminsider",
+      "netflix", "primevideo", "hotstar", "disneyhotstar", "sonyliv", "zee5",
+      "jiocinema", "spotify", "gaana", "wynk", "youtube", "youtubepremium"
+    ],
+    "insurance_and_healthcare": [
+      "lic", "licindia", "sbilife", "hdfclife", "iciciprulife", "maxlife", "bajajallianz",
+      "tataaia", "starhealth", "carehealth", "nivabupa", "hdfcergo", "icicilombard",
+      "acko", "digit", "godigit", "policybazaar", "newindia", "orientalinsurance",
+      "unitedindia", "nationalinsurance", "apollo", "apollohospitals", "fortis",
+      "maxhealthcare", "manipal", "narayana", "medanta", "practo"
+    ],
+    "tech_and_social": [
+      "google", "microsoft", "apple", "meta", "facebook", "instagram", "whatsapp",
+      "telegram", "twitter", "x", "linkedin", "adobe", "norton", "mcafee", "samsung",
+      "oneplus", "xiaomi", "realme", "vivo", "oppo", "hp", "dell", "lenovo", "asus"
+    ]
+  },
+  "scam_keywords": [
+    "refund", "cashback", "kyc", "verify", "verification", "support", "customercare",
+    "helpline", "helpdesk", "update", "blocked", "unblock", "suspend", "suspended",
+    "bill", "billpay", "disconnect", "disconnection", "electricity", "reward", "bonus",
+    "lottery", "winner", "prize", "officer", "clearance", "customs", "fine", "challan",
+    "penalty", "arrest", "court", "notice", "urgent", "official", "care", "claims"
+  ]
+}

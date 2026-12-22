@@ -1,0 +1,14 @@
+# Secrets & local environment
+.env
+*.env.local
+backend/.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local SQLite database
+*.db
+*.sqlite3
