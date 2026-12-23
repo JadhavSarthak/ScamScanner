@@ -39,8 +39,9 @@ logger = get_logger(__name__)
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Initialize DB tables and warm up Redis, ONNX, and SHAP worker on startup."""
     logger.info("Starting %s v%s (%s)", settings.APP_NAME, settings.APP_VERSION, settings.ENVIRONMENT)
-    if settings.ENVIRONMENT == "production" and not settings.REQUIRE_API_KEY:
-        logger.warning("Security warning: REQUIRE_API_KEY is false in production environment")
+    if settings.ENVIRONMENT.lower() == "production":
+        for sec_err in settings.validate_production_security():
+            logger.warning("Production security warning: %s", sec_err)
     init_db()
     redis_svc = get_redis_service()
     get_ml_service()
@@ -65,10 +66,16 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
-    has_wildcard = any("*" in origin for origin in settings.CORS_ORIGINS)
+    effective_origins = settings.get_effective_cors_origins()
+    has_wildcard = any("*" in origin for origin in effective_origins)
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=settings.CORS_ORIGINS,
+        allow_origins=effective_origins,
+        allow_origin_regex=(
+            r"^chrome-extension://[a-z0-9]+$"
+            if settings.CORS_ALLOW_CHROME_EXTENSIONS and not has_wildcard
+            else None
+        ),
         allow_credentials=not has_wildcard,
         allow_methods=["*"],
         allow_headers=["*"],

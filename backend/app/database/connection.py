@@ -36,6 +36,11 @@ def _create_db_engine(database_url: str) -> Engine:
     else:
         kwargs["pool_size"] = settings.DB_POOL_SIZE
         kwargs["max_overflow"] = settings.DB_MAX_OVERFLOW
+        if (
+            ("supabase.co" in normalized_url or "supabase.com" in normalized_url)
+            and "sslmode=" not in normalized_url
+        ):
+            connect_args["sslmode"] = "require"
     return create_engine(normalized_url, connect_args=connect_args, **kwargs)
 
 

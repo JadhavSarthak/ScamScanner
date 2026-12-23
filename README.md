@@ -86,7 +86,7 @@ pytest tests/api -v
 
 ## Deployment
 
-See [docs/deployment.md](docs/deployment.md) for Docker, `docker-compose.yml`, and production security configuration (`ENVIRONMENT=production`).
+Deploy via Render using [render.yaml](render.yaml) or locally via [docker-compose.yml](docker-compose.yml) with `ENVIRONMENT=production`.
 
 ## Documentation
 
@@ -94,7 +94,6 @@ See [docs/deployment.md](docs/deployment.md) for Docker, `docker-compose.yml`, a
 - [API Reference](docs/api-reference.md)
 - [ML Pipeline](docs/ml-pipeline.md)
 - [Database Schema](docs/database-schema.md)
-- [Deployment Guide](docs/deployment.md)
 - [Backend API Contract](backend/API_DOCUMENTATION.md)
 
 ## Known Limitations

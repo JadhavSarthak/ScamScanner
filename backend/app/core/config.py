@@ -26,10 +26,11 @@ class Settings(BaseSettings):
     DEFAULT_TIMEZONE: str = "Asia/Kolkata"
 
     # CORS
+    FRONTEND_URL: str | None = None
+    CORS_ALLOW_CHROME_EXTENSIONS: bool = True
     CORS_ORIGINS: Annotated[List[str], NoDecode] = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
-        "chrome-extension://*",
     ]
 
     # Security (loaded from environment variables; never hardcoded)
@@ -86,6 +87,15 @@ class Settings(BaseSettings):
     MAX_EVIDENCE_SIZE_BYTES: int = 5 * 1024 * 1024
     MAX_REQUEST_BODY_BYTES: int = 6 * 1024 * 1024
     INCIDENT_CACHE_TTL_SEC: int = 300
+
+    def get_effective_cors_origins(self) -> List[str]:
+        """Return explicit CORS origins including FRONTEND_URL when configured."""
+        origins = list(self.CORS_ORIGINS)
+        if self.FRONTEND_URL:
+            frontend = self.FRONTEND_URL.strip().rstrip("/")
+            if frontend and frontend not in origins:
+                origins.append(frontend)
+        return origins
 
     def validate_production_security(self) -> List[str]:
         """Return list of security configuration errors when ENVIRONMENT=production."""

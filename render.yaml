@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: scamscanner-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: REQUIRE_API_KEY
+        value: "true"
+      - key: CORS_ALLOW_CHROME_EXTENSIONS
+        value: "true"
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: API_KEY
+        sync: false
+      - key: MODERATOR_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_ENABLED
+        value: "true"
+      - key: ONNX_MODEL_PATH
+        value: ml/models/onnx/upi_fraud_model.onnx
+      - key: ONNX_METADATA_PATH
+        value: ml/models/model_metadata.json
+      - key: LGBM_MODEL_PATH
+        value: ml/models/lightgbm/upi_fraud_model.lgb
+      - key: SHAP_ENABLED
+        value: "true"
