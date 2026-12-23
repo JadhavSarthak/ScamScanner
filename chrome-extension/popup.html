@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-page="home">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamScanner UPI Firewall</title>
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js"></script>
+</head>
+<body>
+  <header class="app-header" role="banner">
+    <a class="app-brand" href="popup.html" title="ScamScanner home">
+      <div class="app-brand-circle">SS</div>
+      <h1 class="app-brand-title tracked">ScamScanner</h1>
+    </a>
+    <span class="app-status-pill healthy" id="statusPill">● Healthy</span>
+    <div class="app-header-right">
+      <button class="app-fullscreen-btn" aria-label="Full screen">Full Screen ↗</button>
+    </div>
+  </header>
+
+  <main class="app-shell" role="main">
+    <section class="app-panel home active" id="panel-home">
+      <div class="app-hero">
+        <span class="app-eyebrow">UPI fraud firewall · real time</span>
+        <h2 class="app-hero-text">Check before you pay.</h2>
+        <p class="app-hero-sub">Every QR code and <code>upi://</code> link you meet is checked against the
+          firewall, the fraud model and community reports — before you tap Pay.</p>
+        <span class="app-hero-sticker">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.2l6.8 2.9v5.3c0 4-2.7 7.3-6.8 8.4-4.1-1.1-6.8-4.4-6.8-8.4V6.1L12 3.2z"/>
+            <path d="M9.1 12.1l2 2 3.8-4.1"/>
+          </svg>
+          <span>QR shield</span>
+        </span>
+      </div>
+
+      <!-- Live protection status, painted by popup.js after HEALTH_CHECK -->
+      <div class="app-health-bar" id="healthBar" aria-label="Protection status">
+        <span class="app-health-item">
+          <span class="app-live-dot" id="healthDot"></span>
+          <span id="healthBackend">Checking backend…</span>
+        </span>
+        <span class="app-health-item" id="healthLatency">— ms</span>
+        <span class="app-health-item" id="healthModel">ML model ready</span>
+        <span class="app-health-item" id="healthSync">never scanned</span>
+      </div>
+
+      <div class="app-stats-grid" id="statGrid">
+        <div class="app-stat-card t-scanned"><div class="label">Scanned</div><div class="value" id="scannedCount">0</div></div>
+        <div class="app-stat-card t-blocked"><div class="label">Blocked</div><div class="value blocked" id="blockedCount">0</div></div>
+        <div class="app-stat-card t-caution"><div class="label">Caution</div><div class="value caution" id="cautionCount">0</div></div>
+        <div class="app-stat-card t-clear"><div class="label">Clear</div><div class="value clear" id="noFlagsCount">0</div></div>
+      </div>
+
+      <div class="app-section-head">
+        <h3>Recent activity</h3>
+        <a href="tab.html">This tab →</a>
+      </div>
+      <div class="app-recent" id="recentList">
+        <div class="app-empty-state app-empty-compact">
+          <p class="app-empty-text">Nothing scanned yet — open a page with QR codes or payment links.</p>
+        </div>
+      </div>
+
+      <div class="app-section-head">
+        <h3>Tools</h3>
+      </div>
+      <nav class="app-menu-cards" aria-label="Sections">
+        <a class="app-menu-card" href="tab.html">
+          <span class="app-menu-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 8.5V6a2 2 0 0 1 2-2h2.5"/>
+              <path d="M15.5 4H18a2 2 0 0 1 2 2v2.5"/>
+              <path d="M20 15.5V18a2 2 0 0 1-2 2h-2.5"/>
+              <path d="M8.5 20H6a2 2 0 0 1-2-2v-2.5"/>
+              <rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.2"/>
+            </svg>
+          </span>
+          <h3>Scan This Tab</h3>
+          <p>Inspect QR codes &amp; UPI links on this page</p>
+          <div class="arrow" aria-hidden="true">→</div>
+        </a>
+
+        <a class="app-menu-card" href="check.html">
+          <span class="app-menu-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.3"/>
+              <path d="M15.6 15.6L20 20"/>
+              <path d="M8.3 10.9l1.8 1.8 3.4-3.7"/>
+            </svg>
+          </span>
+          <h3>Quick Check</h3>
+          <p>Paste any upi:// URI or VPA</p>
+          <div class="arrow" aria-hidden="true">→</div>
+        </a>
+
+        <a class="app-menu-card" href="feed.html">
+          <span class="app-menu-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3.2l6.8 2.9v5.3c0 4-2.7 7.3-6.8 8.4-4.1-1.1-6.8-4.4-6.8-8.4V6.1L12 3.2z"/>
+              <path d="M12 8.4v3.9"/>
+              <path d="M12 15.3h.01"/>
+            </svg>
+          </span>
+          <h3>Threat Feed</h3>
+          <p>Community alerts &amp; report a scam</p>
+          <div class="arrow" aria-hidden="true">→</div>
+        </a>
+
+        <a class="app-menu-card" href="settings.html">
+          <span class="app-menu-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 21v-7"/>
+              <path d="M4 10V3"/>
+              <path d="M12 21v-9"/>
+              <path d="M12 8V3"/>
+              <path d="M20 21v-5"/>
+              <path d="M20 12V3"/>
+              <path d="M1.5 14h5"/>
+              <path d="M9.5 8h5"/>
+              <path d="M17.5 16h5"/>
+            </svg>
+          </span>
+          <h3>Settings</h3>
+          <p>Backend URL, API key &amp; Demo Simulator</p>
+          <div class="arrow" aria-hidden="true">→</div>
+        </a>
+      </nav>
+
+      <footer class="app-footer">
+        <div class="app-footer-left">
+          <a href="help.html">How it works / Help</a>
+          <span class="app-version">v1.0 · local only</span>
+        </div>
+        <button class="app-fullscreen-btn">Open Full Screen ↗</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-page="settings">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamScanner - Settings</title>
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js"></script>
+</head>
+<body>
+  <header class="app-header" role="banner">
+    <a class="app-brand" href="popup.html" title="Back to home">
+      <div class="app-brand-circle">SS</div>
+      <h1 class="app-brand-title tracked">ScamScanner</h1>
+    </a>
+    <span class="app-status-pill healthy" id="statusPill">● Healthy</span>
+    <div class="app-header-right">
+      <button class="app-fullscreen-btn" aria-label="Full screen">Full Screen ↗</button>
+    </div>
+  </header>
+
+  <main class="app-shell" role="main">
+    <section class="app-panel settings active" id="panel-settings">
+      <div class="app-page-head">
+        <div class="app-page-head-main">
+          <span class="app-eyebrow">Configuration</span>
+          <h2 class="app-page-title">Settings</h2>
+          <p class="app-page-sub">Where the extension sends its analysis, and the developer demo simulator.</p>
+        </div>
+      </div>
+
+      <div class="app-settings-card">
+        <div class="app-card-head">
+          <h4>Connection settings</h4>
+          <span class="app-conn-state" id="connState"><span class="app-live-dot"></span> not tested</span>
+        </div>
+
+        <div class="app-setting-row">
+          <label for="settingApiBase">API base URL</label>
+          <input type="text" id="settingApiBase" placeholder="http://127.0.0.1:8000" spellcheck="false" />
+          <span class="app-field-hint">Backend that runs the firewall, fraud model and Gemini lookups.</span>
+        </div>
+
+        <div class="app-setting-row">
+          <label for="settingPortalBase">Web portal base URL</label>
+          <input type="text" id="settingPortalBase" placeholder="http://localhost:3000" spellcheck="false" />
+          <span class="app-field-hint">Used by “Open 1930 Dossier” to pre-fill the report template.</span>
+        </div>
+
+        <div class="app-setting-row">
+          <label for="settingApiKey">X-API-Key <span class="opt">(optional)</span></label>
+          <input type="password" id="settingApiKey" placeholder="Leave empty if not required" />
+        </div>
+
+        <div class="app-setting-actions">
+          <button class="app-btn-full app-btn-primary app-btn-auto" id="testConn" type="button">
+            <span class="btn-label">Test &amp; save</span>
+          </button>
+          <button class="app-btn-full secondary app-btn-auto" id="resetDefaults" type="button">Reset</button>
+        </div>
+        <p class="app-form-msg" id="settingsMsg"></p>
+        <div class="app-meta" id="connMeta" style="display:none;"></div>
+      </div>
+
+      <div class="app-demo-card">
+        <div class="app-demo-badge">DEMO ONLY</div>
+        <h3>Developer demo simulator</h3>
+        <p>For evaluation demos only — never enable for real protection. Overrides are appended to
+          the analyze request so you can force a block, a caution or an offline-looking result.</p>
+
+        <label class="app-switch-row" for="demoMasterToggle">
+          <span class="app-switch">
+            <input type="checkbox" id="demoMasterToggle">
+            <span class="app-switch-track"><span class="app-switch-thumb"></span></span>
+          </span>
+          <span class="app-switch-text">
+            <strong>Enable demo telemetry overrides</strong>
+            <small>All checks below apply to every analysis while this is on.</small>
+          </span>
+        </label>
+
+        <div id="demoDrawer" class="app-demo-drawer" style="display:none;">
+          <label class="app-check-row"><input type="checkbox" id="demoIsNewVpa"> First-time payee <code>is_new_vpa</code></label>
+          <label class="app-check-row"><input type="checkbox" id="demoSimChanged"> SIM swap &lt; 24h <code>sim_changed_24h</code></label>
+          <label class="app-check-row"><input type="checkbox" id="demoNewDevice"> Unrecognized device <code>is_new_device</code></label>
+          <label class="app-check-row"><input type="checkbox" id="demoOddHour"> Force 3:00 AM IST <code>is_odd_hour</code></label>
+          <label class="app-check-row app-check-amount" for="demoAmount">
+            Fallback amount (INR)
+            <input type="number" id="demoAmount" min="0" step="1" placeholder="e.g. 4999" />
+          </label>
+        </div>
+      </div>
+
+      <div class="app-about-card">
+        <h4>About this extension</h4>
+        <ul class="app-about-list">
+          <li><strong>Runs locally.</strong> Nothing is sent anywhere except your own backend.</li>
+          <li><strong>No CDNs, no analytics.</strong> All scripts are bundled in the package.</li>
+          <li><strong>Display names are never trusted.</strong> The <code>pn</code> field is stripped and shown as a warning.</li>
+          <li><strong>Offline mode.</strong> If the backend is down, COLLECT / MANDATE links are still flagged locally.</li>
+        </ul>
+      </div>
+
+      <footer class="app-footer">
+        <div class="app-footer-left">
+          <a href="popup.html">Home</a>
+          <span class="app-version">v1.0 · manifest v3</span>
+        </div>
+        <button class="app-fullscreen-btn">Open Full Screen ↗</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

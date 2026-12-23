@@ -1,0 +1,315 @@
+/* overlay.css — Scoped styles injected into Shadow DOM for badges, blur overlay,
+   30s & 4h modals. Matching editorial off-white & butter-yellow aesthetic.
+   Zero innerHTML with webpage strings — all built via document.createElement + textContent. */
+
+/* ============================================================
+   Design tokens (matching popup.css)
+   ============================================================ */
+:root {
+  --bg-canvas: #f7f7f4;
+  --bg-card: #eeeeea;
+  --bg-frame: #e9eae5;
+  --ink: #141413;
+  --ink-muted: #6e6e68;
+  --hairline: #d9d9d2;
+  --accent-yellow: #fdf16a;
+  --accent-pink: #ffc6c4;
+  --accent-red-ink: #8f1d18;
+  --accent-mint: #d8f2de;
+  --accent-mint-ink: #165229;
+  --radius-card: 18px;
+  --radius-pill: 9999px;
+}
+
+/* ============================================================
+   QR / Link badges (injected into page DOM)
+   ============================================================ */
+
+.qr-badge,
+.link-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483646;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+}
+
+.qr-badge.blocked,
+.link-badge.blocked { background: var(--accent-pink); color: var(--ink-red); }
+.qr-badge.caution,
+.link-badge.caution { background: var(--accent-yellow); color: var(--ink); }
+.qr-badge.verified,
+.link-badge.verified { background: var(--accent-mint); color: var(--accent-mint-ink); }
+.qr-badge.offline,
+.link-badge.offline { background: var(--bg-card); color: var(--ink); }
+
+/* ============================================================
+   Blurred QR overlay on live webpage
+   ============================================================ */
+
+.qr-blur-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(252, 241, 106, 0.5);  /* butter-yellow tint */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 2147483647;
+  cursor: default;
+  border-radius: 0;
+}
+
+/* Centered sticker pill inside blur */
+.qr-sticker {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--accent-pink);
+  color: var(--ink-red);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  z-index: 2147483647;
+}
+
+/* "Reveal preview" link */
+.qr-reveal-link {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--ink);
+  z-index: 2147483646;
+}
+
+/* ============================================================
+   30s Forced Cooling Pause Modal (on live webpage)
+   ============================================================ */
+
+.pause-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(247, 247, 244, 0.95);  /* bg-canvas with high opacity */
+  z-index: 2147483646;
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pause-modal-card {
+  background: var(--bg-card);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  width: 92%;
+  max-width: 360px;
+  text-align: center;
+  color: var(--ink);
+}
+
+.pause-modal-card h3 {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pause-modal-card p {
+  margin: 0 0 20px 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.pause-countdown {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-yellow);
+  margin: 0 0 20px 0;
+}
+
+.pause-modal-card .btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 0 4px;
+}
+
+.btn-primary { background: var(--accent-yellow); color: var(--ink); border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.btn-secondary { background: var(--bg-card); color: var(--ink); border: 1px solid var(--hairline); }
+.btn-danger { background: var(--accent-pink); color: var(--ink-red); border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+
+/* ============================================================
+   4-Hour Escrow Hold Simulation Modal (on live webpage)
+   ============================================================ */
+
+.escrow-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(247, 247, 244, 0.95);
+  z-index: 2147483646;
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.escrow-modal-card {
+  background: var(--bg-card);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  border-radius: var(--radius-card);
+  padding: 28px 32px;
+  width: 94%;
+  max-width: 420px;
+  color: var(--ink);
+}
+
+.escrow-modal-card h3 {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.escrow-modal-card .sticker {
+  background: var(--accent-pink);
+  color: var(--ink-red);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: 1.5px solid var(--ink);
+  box-shadow: 1px 1px 0 var(--ink);
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.escrow-modal-card .raw-pa {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  background: var(--bg-frame);
+  padding: 8px 12px;
+  margin: 12px 0;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--hairline);
+}
+
+.escrow-modal-card .suspicious-chars .chip {
+  background: var(--accent-pink);
+  color: var(--ink-red);
+  padding: 2px 6px;
+  border-radius: 9999px;
+  font-size: 11px;
+  margin: 2px;
+  display: inline-block;
+}
+
+.escrow-modal-card .action-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 6px 0;
+}
+
+.escrow-modal-card .btn-primary {
+  background: var(--accent-yellow);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.escrow-modal-card .btn-secondary {
+  background: var(--bg-card);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+}
+
+/* ============================================================
+   SHAW waterfall bars (on popup & live modals)
+   ============================================================ */
+
+.shap-waterfall {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shap-waterfall .feature {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.shap-waterfall .label {
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.shap-waterfall .value {
+  color: var(--ink);
+  flex: 0 0 40px;
+  text-align: right;
+}
+
+.shap-waterfall .bar-pill {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 2px;
+}
+
+.shap-waterfall .bar-up { background: var(--accent-yellow); color: var(--ink); }
+.shap-waterfall .bar-down { background: var(--accent-mint); color: var(--accent-mint-ink); }
+
+.shap-waterfall .track {
+  background: var(--bg-card);
+  border-radius: 9999px;
+  padding: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex: 1;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 396px) {
+  .qr-badge, .link-badge { font-size: 9px; padding: 2px 5px; }
+  .qr-sticker { font-size: 10px; padding: 2px 6px; }
+}

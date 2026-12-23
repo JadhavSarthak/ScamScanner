@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-page="check">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamScanner - Quick Check</title>
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js"></script>
+</head>
+<body>
+  <header class="app-header" role="banner">
+    <a class="app-brand" href="popup.html" title="Back to home">
+      <div class="app-brand-circle">SS</div>
+      <h1 class="app-brand-title tracked">ScamScanner</h1>
+    </a>
+    <span class="app-status-pill healthy" id="statusPill">● Healthy</span>
+    <div class="app-header-right">
+      <button class="app-fullscreen-btn" aria-label="Full screen">Full Screen ↗</button>
+    </div>
+  </header>
+
+  <main class="app-shell" role="main">
+    <section class="app-panel check active" id="panel-check">
+      <div class="app-page-head">
+        <div class="app-page-head-main">
+          <span class="app-eyebrow">Quick check</span>
+          <h2 class="app-hero-text">Paste. Analyze. Decide.</h2>
+          <p class="app-page-sub">Any <code>upi://</code> URI or bare VPA, run through the full firewall —
+            parser, rules, fraud model, brand &amp; reputation lookups.</p>
+        </div>
+      </div>
+
+      <div class="app-quick-row">
+        <div class="app-input-wrap">
+          <input type="text" class="app-quick-input" id="uriInput"
+                 placeholder="upi://pay?pa=… or a VPA"
+                 autocomplete="off" spellcheck="false" />
+          <button class="app-input-clear" id="clearInput" type="button" aria-label="Clear input" hidden>×</button>
+        </div>
+        <button class="app-btn-full app-btn-primary app-cta-analyze" id="checkBtn" type="button">
+          <span class="btn-label">Analyze</span>
+        </button>
+      </div>
+
+      <div class="app-chips app-examples" id="exampleChips" aria-label="Examples">
+        <span class="app-chips-label">Try:</span>
+        <button class="app-chip" type="button" data-uri="upi://pay?pa=besc0m@okaxis&pn=BESCOM&am=100">brand lookalike</button>
+        <button class="app-chip" type="button" data-uri="upi://collect?pa=claimprize99@ybl">collect request</button>
+        <button class="app-chip" type="button" data-uri="ben01@okaxis">plain VPA</button>
+      </div>
+
+      <p class="app-form-msg" id="checkMsg"></p>
+
+      <!-- Verdict banner: painted the moment a result comes back -->
+      <div class="app-banner" id="decisionBanner" style="display:none;" role="status"></div>
+
+      <div class="app-forensic-card" id="forensicBreakdown">
+        <div class="app-gauge-wrap">
+          <svg class="app-gauge" viewBox="0 0 140 84" aria-hidden="true">
+            <path class="app-gauge-track" d="M 14 74 A 56 56 0 0 1 126 74" />
+            <path class="app-gauge-fill" id="gaugeArc" d="M 14 74 A 56 56 0 0 1 126 74" />
+          </svg>
+          <div class="app-gauge-readout">
+            <span class="app-gauge-score" id="gaugeScore">—</span>
+            <span class="app-gauge-label" id="gaugeLabel">risk score</span>
+          </div>
+        </div>
+
+        <div class="app-kv">
+          <div class="app-field-row"><span class="app-field-label">Payee VPA:</span> <span class="app-field-value" id="valueVpa">—</span></div>
+          <div class="app-field-row"><span class="app-field-label">Display Name:</span> <span class="app-field-value" id="valuePn">—</span></div>
+          <div class="app-field-row"><span class="app-field-label">Brand Match:</span> <span class="app-field-value" id="valueBrand">—</span></div>
+          <div class="app-field-row"><span class="app-field-label">Risk Score:</span> <span class="app-field-value" id="valueRisk">—</span></div>
+          <div class="app-field-row"><span class="app-field-label">Risk Level:</span> <span class="app-field-value" id="valueLevel">—</span></div>
+          <div class="app-field-row"><span class="app-field-label">Decision:</span> <span class="app-field-value" id="valueDecision">—</span></div>
+          <div class="app-field-row app-ml-status"><span class="app-field-label">ML Status:</span> <span class="app-field-value" id="valueMlStatus">—</span></div>
+          <div class="app-field-row"><span class="app-field-label">Explanations:</span> <span class="app-field-value" id="valueExplanations">—</span></div>
+        </div>
+
+        <div class="app-striped-pn" id="stripedPn" style="display:none;">Untrusted display name stripped: "—"</div>
+        <div class="app-risk-line" id="riskLine" style="display:none;"></div>
+
+        <div class="app-meta" id="findingMeta" style="display:none;"></div>
+
+        <div class="app-ml-waterfall" id="shapWaterfall" style="display:none;"></div>
+      </div>
+
+      <div class="app-action-row" id="actionRow" style="display:none;">
+        <button class="app-btn-full app-btn-report" id="reportBtn" type="button">Report to Forum</button>
+        <button class="app-btn-full app-btn-dossier" id="dossierBtn" type="button">Open 1930 Dossier</button>
+        <button class="app-btn-full app-btn-ghost" id="copyBtn" type="button">Copy details</button>
+      </div>
+
+      <footer class="app-footer">
+        <div class="app-footer-left">
+          <a href="popup.html">Home</a>
+          <span class="app-version">heuristic + ML + Gemini</span>
+        </div>
+        <button class="app-fullscreen-btn">Open Full Screen ↗</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

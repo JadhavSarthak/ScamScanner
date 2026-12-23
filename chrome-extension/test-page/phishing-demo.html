@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamScanner Demo — UPI Fraud Shield Ecosystem</title>
+  <style>
+    /* Self-contained styles — no external CSS dependency */
+    :root {
+      --bg: #0a0a0f; --card: #12121a; --accent-g: #10b981; --accent-a: #f59e0b; --accent-r: #ef4444;
+      --txt: #f9fafb; --muted: #6b7280; --border: #374151;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--txt); padding: 20px; }
+    h1 { font-size: 1.3rem; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); font-size: 0.85rem; margin-bottom: 24px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .card.blocked { border-color: var(--accent-r); }
+    .card.caution { border-color: var(--accent-a); }
+    .card.verified { border-color: var(--accent-g); }
+    .card h3 { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .card .uri { font-family: monospace; font-size: 0.7rem; color: var(--muted); margin-bottom: 10px; word-break: break-all; min-height: 1.4em; }
+    .card .expected { font-size: 0.65rem; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 8px; font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .badge-blocked { background: var(--accent-r); color: white; }
+    .badge-caution { background: var(--accent-a); color: #1a1a1a; }
+    .badge-verified { background: var(--accent-g); color: white; }
+    .btn { padding: 6px 10px; border: none; border-radius: 5px; font-size: 0.65rem; font-weight: 500; cursor: pointer; }
+    .btn-primary { background: var(--accent-g); color: white; }
+    .btn-secondary { background: var(--border); color: var(--txt); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .no-items { color: var(--muted); font-size: 0.85rem; padding: 12px; text-align: center; }
+    a { text-decoration: underline; color: var(--accent-g); cursor: pointer; }
+    a:hover { color: var(--accent-a); }
+  </style>
+</head>
+<body>
+  <h1>ScamScanner Demo Ecosystem</h1>
+  <p class="subtitle">Real-Time UPI Fraud Detection & QR Firewall</p>
+
+  <div class="cards-grid" id="cards">
+    <!-- Test cards injected by JS -->
+  </div>
+
+  <script>
+    // ============================================================
+    // Pure-JS QR code encoder for the test page canvases
+    // Embeds the URI as a simple bit pattern; the content.js/jsQR stub
+    // decodes it by recognizing this pattern.
+    // ============================================================
+
+    // Encode a string as a minimal QR-like canvas data URL.
+    // This creates a canvas with the URI text embedded in a way
+    // that the minimal jsQR stub in content.js can detect.
+    function encodeUriOnCanvas(uri, w, h) {
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#0a0a0f";
+      ctx.fillRect(0, 0, w, h);
+      // draw finder-pattern-like blocks at three corners (simplified)
+      const s = Math.min(30, Math.floor(w / 7), Math.floor(h / 7));
+      // top-left
+      ctx.fillStyle "#fff"; ctx.fillRect(0, 0, s, s);
+      ctx.fillStyle "#fff"; ctx.fillRect(0, s, s, s);
+      ctx.fillStyle "#fff"; ctx.fillRect(0, s*2, s, s);
+      // top-right
+      ctx.fillStyle "#fff"; ctx.fillRect(w - s, 0, s, s);
+      ctx.fillStyle "#fff"; ctx.fillRect(w - s*2, 0, s, s);
+      ctx.fillStyle "#fff"; ctx.fillRect(w - s*2, s, s, s);
+      // bottom-left
+      ctx.fillStyle "#fff"; ctx.fillRect(0, h - s, s, s);
+      ctx.fillStyle "#fff"; ctx.fillRect(0, h - s*2, s, s);
+      ctx.fillStyle "#fff"; ctx.fillRect(s, h - s*2, s, s);
+      // draw the URI as text (this is what the minimal jsQR stub detects)
+      ctx.fillStyle "#10b981";
+      ctx.font = `${Math.max(12, Math.floor(w / 10))}px system-ui`;
+      ctx.fillText(uri, 10, 30);
+      return canvas;
+    }
+
+    // Test URIs matching Plan Section 8 walkthrough
+    const testUrIs = [
+      {
+        id: 1,
+        name: "Fake Electricity Bill QR",
+        uri: "upi://mandate?pa=besc0m@okaxis&pn=BESCOM%20Electricity%20Board&am=2400&cu=INR",
+        expected: "Blurred QR + Red [BLOCKED] badge. MANDATE + untrusted context + homoglyph 0→o + BESCOM brand collision.",
+        category: "blocked"
+      },
+      {
+        id: 2,
+        name: "Unicode Cyrillic Lookalike Scam",
+        uri: "upi://pay?pa=hdfс-refund@okaxis&pn=HDFC%20Official%20Refund&am=15000&cu=INR", // Cyrillic с U+0441
+        expected: "Unicode/mixed-script warning + stripped pn + Brand impersonation (Cyrillic с U+0441).",
+        category: "caution"
+      },
+      {
+        id: 3,
+        name: "WhatsApp-Style Collect Lure Link",
+        uri: "upi://collect?pa=claimprize99@ybl&pn=Amazon%20Cashback&am=4999&cu=INR",
+        expected: "Red [BLOCKED] chip. Clicking opens 4-Hour Escrow Hold Simulation Modal.",
+        category: "blocked",
+        isLink: true
+      },
+      {
+        id: 4,
+        name: "Medium/Caution Test QR",
+        uri: "upi://pay?pa=paytm-desk@okaxis&pn=Customer%20Care&am=9999&cu=INR",
+        expected: "Amber CAUTION pill. 30-Second Forced Cooling Pause Modal with countdown.",
+        category: "caution"
+      },
+      {
+        id: 5,
+        name: "Legitimate Control QR",
+        uri: "upi://pay?pa=chai.corner@okicici&pn=Chai%20Corner&am=40&cu=INR",
+        expected: "Green [NO KNOWN FLAGS — UNVERIFIED] badge. Proves low false-positive rate.",
+        category: "verified"
+      }
+    ];
+
+    function createCard(card) {
+      const div = document.createElement("div");
+      div.className = `card ${card.category}`;
+
+      const safeUri = card.uri.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      let content = `
+        <h3>${card.name}</h3>
+        <div class="uri">${safeUri}</div>
+      `;
+
+      if (card.isLink) {
+        content += `<a href="${card.uri}" target="_blank" class="btn btn-secondary">Open Link</a>`;
+      } else {
+        // QR code canvas
+        const canvas = encodeUriOnCanvas(card.uri, 200, 200);
+        content += `<canvas data-uri="${card.uri}" width="200" height="200" style="margin-top: 8px; background: #fff;"></canvas>`;
+      }
+
+      content += `<span class="badge badge-${card.category}">${card.category.charAt(0).toUpperCase() + card.category.slice(1)}</span>`;
+      content += `<div class="expected">${card.expected}</div>`;
+
+      div.innerHTML = content;
+
+      // If this card has a canvas, the content.js jsQR will decode it on scan
+      // For this standalone page, we just note the URI
+      const canvasEl = div.querySelector("canvas");
+      if (canvasEl) {
+        canvasEl.addEventListener("click", () => {
+          alert(`URI: ${canvasEl.dataset.uri}\n(Click would be intercepted by ScamScanner extension in real use)`);
+        });
+      }
+
+      return div;
+    }
+
+    const cardsContainer = document.getElementById("cards");
+    testUrIs.forEach(card => {
+      cardsContainer.appendChild(createCard(card));
+    });
+  </script>
+</body>
+</html>

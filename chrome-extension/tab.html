@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-page="tab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamScanner - Scan This Tab</title>
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js"></script>
+</head>
+<body>
+  <header class="app-header" role="banner">
+    <a class="app-brand" href="popup.html" title="Back to home">
+      <div class="app-brand-circle">SS</div>
+      <h1 class="app-brand-title tracked">ScamScanner</h1>
+    </a>
+    <span class="app-status-pill healthy" id="statusPill">● Healthy</span>
+    <div class="app-header-right">
+      <button class="app-fullscreen-btn" aria-label="Full screen">Full Screen ↗</button>
+    </div>
+  </header>
+
+  <main class="app-shell" role="main">
+    <section class="app-panel tab active" id="panel-tab">
+      <div class="app-page-head">
+        <div class="app-page-head-main">
+          <span class="app-eyebrow">Scan this tab</span>
+          <h2 class="app-page-title">What's on this page</h2>
+          <p class="app-page-sub" id="tabMeta">Looking for the active tab…</p>
+        </div>
+        <span class="app-updated" id="tabUpdated" title="Last refresh">—</span>
+      </div>
+
+      <div class="app-stats-grid" id="statGrid">
+        <div class="app-stat-card t-scanned"><div class="label">Scanned</div><div class="value" id="scannedCount">0</div></div>
+        <div class="app-stat-card t-blocked"><div class="label">Blocked</div><div class="value blocked" id="blockedCount">0</div></div>
+        <div class="app-stat-card t-caution"><div class="label">Caution</div><div class="value caution" id="cautionCount">0</div></div>
+        <div class="app-stat-card t-clear"><div class="label">Clear</div><div class="value clear" id="noFlagsCount">0</div></div>
+      </div>
+
+      <div class="app-toolbar">
+        <div class="app-chips" id="filterChips" role="group" aria-label="Filter results">
+          <button class="app-chip active" type="button" data-filter="all">All <span class="chip-count" id="countAll">0</span></button>
+          <button class="app-chip" type="button" data-filter="blocked">Blocked <span class="chip-count" id="countBlocked">0</span></button>
+          <button class="app-chip" type="button" data-filter="caution">Caution <span class="chip-count" id="countCaution">0</span></button>
+          <button class="app-chip" type="button" data-filter="clear">Clear <span class="chip-count" id="countClear">0</span></button>
+        </div>
+        <span class="app-item-count" id="itemCount">0 items</span>
+      </div>
+
+      <div class="app-demo-note" id="tabDemoNote">
+        <span class="app-demo-dot"></span>
+        <span>Example findings — scan this tab for live results</span>
+      </div>
+
+      <div class="app-scan-status" id="scanStatus" style="display:none;">
+        <span class="app-spinner"></span>
+        <span id="scanStatusText">Scanning this page for QR codes &amp; payment links…</span>
+      </div>
+
+      <div class="app-detected-items" id="detectedItems">
+        <div class="app-empty-state">
+          <div class="app-empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="9" cy="9" r="9"></circle>
+              <circle cx="20" cy="20" r="9"></circle>
+              <path d="M5 16l4 4L17 7l-3 3"></path>
+            </svg>
+          </div>
+          <p class="app-empty-text">No UPI links or QR codes detected here yet.</p>
+          <p class="app-empty-hint">Hit <strong>Re-scan page</strong> after the page finishes loading.</p>
+        </div>
+      </div>
+
+      <div class="app-list-actions">
+        <button class="app-btn-full app-btn-primary" id="rescanBtn" type="button">
+          <span class="btn-label">Re-scan page</span>
+        </button>
+      </div>
+
+      <footer class="app-footer">
+        <div class="app-footer-left">
+          <a href="popup.html">Home</a>
+          <span class="app-version">live monitoring on</span>
+        </div>
+        <button class="app-fullscreen-btn">Open Full Screen ↗</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

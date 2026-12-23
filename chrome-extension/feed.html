@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-page="feed">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamScanner - Threat Feed</title>
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js"></script>
+</head>
+<body>
+  <header class="app-header" role="banner">
+    <a class="app-brand" href="popup.html" title="Back to home">
+      <div class="app-brand-circle">SS</div>
+      <h1 class="app-brand-title tracked">ScamScanner</h1>
+    </a>
+    <span class="app-status-pill healthy" id="statusPill">● Healthy</span>
+    <div class="app-header-right">
+      <button class="app-fullscreen-btn" aria-label="Full screen">Full Screen ↗</button>
+    </div>
+  </header>
+
+  <main class="app-shell" role="main">
+    <section class="app-panel feed active" id="panel-feed">
+      <div class="app-page-head">
+        <div class="app-page-head-main">
+          <span class="app-eyebrow">Community</span>
+          <h2 class="app-hero-text">Threat feed</h2>
+          <p class="app-page-sub">Reports filed by other ScamScanner users — and your own.</p>
+        </div>
+        <span class="app-updated" id="feedUpdated" title="Last refresh">—</span>
+      </div>
+
+      <div class="app-toolbar">
+        <button class="app-btn-full secondary app-btn-inline" id="refreshFeed" type="button">
+          <span class="btn-label">Refresh feed</span>
+        </button>
+        <span class="app-item-count" id="feedCount">— reports</span>
+      </div>
+
+      <div class="app-feed-list" id="feedList">
+        <p>Loading threat feed…</p>
+      </div>
+
+      <form class="app-manual-report" id="reportForm" novalidate>
+        <div class="app-form-head">
+          <h3>Manual report</h3>
+          <p>Seen a scam? File it here — it joins the community feed instantly.</p>
+        </div>
+
+        <div class="app-field">
+          <label for="reportVpa">Payee VPA</label>
+          <input type="text" class="app-full-width" id="reportVpa" placeholder="ben01@okaxis" autocomplete="off" />
+          <span class="app-field-hint">Copy it from the payment screen — never trust the display name.</span>
+        </div>
+
+        <div class="app-field">
+          <label for="reportCategory">Scam category</label>
+          <select class="app-full-width" id="reportCategory" required>
+            <option value="" disabled selected>Select scam category</option>
+            <option value="PHISHING">PHISHING</option>
+            <option value="QR_SCAM">QR_SCAM</option>
+            <option value="DIGITAL_ARREST">DIGITAL_ARREST</option>
+            <option value="FAKE_KYC">FAKE_KYC</option>
+            <option value="FAKE_REFUND">FAKE_REFUND</option>
+            <option value="TASK_SCAM">TASK_SCAM</option>
+            <option value="IMPERSONATION">IMPERSONATION</option>
+            <option value="COLLECT_REQUEST">COLLECT_REQUEST</option>
+            <option value="MANDATE_SCAM">MANDATE_SCAM</option>
+            <option value="OTHER">OTHER</option>
+          </select>
+        </div>
+
+        <div class="app-field">
+          <label for="reportDescription">What happened</label>
+          <textarea class="app-full-width textarea" id="reportDescription" rows="3"
+                    placeholder="Describe the scam (min 10 chars)" required></textarea>
+          <span class="app-field-hint app-char-count"><span id="descCount">0</span>/10 min</span>
+        </div>
+
+        <button type="submit" class="app-btn-full app-btn-primary" id="reportSubmit">
+          <span class="btn-label">Submit report</span>
+        </button>
+        <p class="app-form-msg" id="formMsg"></p>
+        <p class="app-field-hint">Reports are de-duplicated per browser and stripped of page URLs
+          (origin + path only) before they leave this device.</p>
+      </form>
+
+      <footer class="app-footer">
+        <div class="app-footer-left">
+          <a href="popup.html">Home</a>
+          <span class="app-version">community powered</span>
+        </div>
+        <button class="app-fullscreen-btn">Open Full Screen ↗</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

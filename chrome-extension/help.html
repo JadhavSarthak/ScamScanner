@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-page="help">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamScanner - Help</title>
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js"></script>
+</head>
+<body>
+  <header class="app-header" role="banner">
+    <a class="app-brand" href="popup.html" title="Back to home">
+      <div class="app-brand-circle">SS</div>
+      <h1 class="app-brand-title tracked">ScamScanner</h1>
+    </a>
+    <span class="app-status-pill healthy" id="statusPill">● Healthy</span>
+    <div class="app-header-right">
+      <button class="app-fullscreen-btn" aria-label="Full screen">Full Screen ↗</button>
+    </div>
+  </header>
+
+  <main class="app-shell" role="main">
+    <section class="app-panel help active" id="panel-help">
+      <div class="app-page-head">
+        <div class="app-page-head-main">
+          <span class="app-eyebrow">How it works</span>
+          <h2 class="app-hero-text">Don't scan blindly.</h2>
+          <p class="app-hero-sub">Three safety tiers, one rule: the display name is never trusted —
+            only the payee VPA decides who gets your money.</p>
+        </div>
+        <div class="app-hero-sticker">QR SHIELD</div>
+      </div>
+
+      <div class="app-tier-legend">
+        <div class="app-tier-card clear">
+          <span class="app-tier-dot"></span>
+          <h4>Low risk · Clear</h4>
+          <p>Green. Safe QR codes, known payee, low risk score. The normal UPI flow continues —
+            we only leave a badge on the link.</p>
+        </div>
+        <div class="app-tier-card caution">
+          <span class="app-tier-dot"></span>
+          <h4>Medium risk · 30-second pause</h4>
+          <p>Yellow. Suspicious context or brand mismatch. A forced 30-second pause with a warning
+            about phone calls asking you to scan “just to verify”.</p>
+        </div>
+        <div class="app-tier-card blocked">
+          <span class="app-tier-dot"></span>
+          <h4>High risk · 4-hour escrow hold</h4>
+          <p>Red. Blocked QR/code, unknown or blacklisted payee, risk score above 0.75. The payment
+            is blocked, a 4-hour simulated escrow applies, and you get Report / 1930 shortcuts.</p>
+        </div>
+      </div>
+
+      <div class="app-section-head"><h3>What happens on a scan</h3></div>
+
+      <ol class="app-steps">
+        <li class="app-step">
+          <span class="app-step-num">1</span>
+          <div>
+            <div class="app-feature-title">Detect</div>
+            <div class="app-feature-desc">A <code>MutationObserver</code> watches the page for
+              <code>upi://</code> links, plain-text payment strings and QR images (≥ 80×80), including
+              cross-origin images decoded through a background proxy.</div>
+          </div>
+        </li>
+        <li class="app-step">
+          <span class="app-step-num">2</span>
+          <div>
+            <div class="app-feature-title">Parse &amp; strip</div>
+            <div class="app-feature-desc">The URI is parsed into <code>pa</code>, <code>pn</code>,
+              <code>am</code>, <code>cu</code>. The display name <code>pn</code> is
+              <strong>never trusted</strong>: suspicious Unicode (e.g. Cyrillic <code>с</code> = <code>s</code>)
+              is highlighted with codepoints and stripped.</div>
+          </div>
+        </li>
+        <li class="app-step">
+          <span class="app-step-num">3</span>
+          <div>
+            <div class="app-feature-title">Decide</div>
+            <div class="app-feature-desc">Firewall rules, the fraud model, brand similarity and
+              reputation lookups combine into a risk score, a decision and one of the three tiers —
+              with the exact backend fields shown verbatim.</div>
+          </div>
+        </li>
+        <li class="app-step">
+          <span class="app-step-num">4</span>
+          <div>
+            <div class="app-feature-title">Explain</div>
+            <div class="app-feature-desc">Once the SHAP explanation is ready, Quick Check shows which
+              features pushed the score up or down, so the verdict is auditable rather than a black box.</div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="app-section-head"><h3>Reading a UPI URI</h3></div>
+      <div class="app-feature app-code-card">
+        <div class="app-feature-desc">
+          <code class="app-code">upi://pay?pa=abc@bank&amp;am=100&amp;cu=INR</code>
+          <p>Always check <code>pa</code> (the payee VPA), not <code>pn</code> (the display name).
+            The extension strips <code>pn</code> and shows you the real VPA before anything is paid.</p>
+        </div>
+      </div>
+
+      <div class="app-section-head"><h3>If you already paid</h3></div>
+      <div class="app-feature app-callout">
+        <div class="app-feature-desc">
+          Use <strong>Report to Forum</strong> to file a community report, then
+          <strong>Open 1930 Dossier</strong> — it pre-fills the cyber-fraud portal with the payee VPA,
+          amount and transaction id. Report within the golden hour: money can still be frozen if the
+          bank is called in time.
+        </div>
+      </div>
+
+      <footer class="app-footer">
+        <div class="app-footer-left">
+          <a href="popup.html">Back to Home</a>
+          <span class="app-version">docs</span>
+        </div>
+        <button class="app-fullscreen-btn">Open Full Screen ↗</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+/* popup.css — Complete rewrite: editorial off-white & butter-yellow aesthetic
+   Voices.ai-inspired: yellow is a small accent, NOT the color of every button.
+   NO dark mode, NO neon, NO glassmorphism, NO heavy drop shadows.
+   Full-screen toolbar popup: 480 × 600px.
+*/
+
+/* ============================================================
+   PAGE FOUNDATION — Full toolbar popup sizing & canvas
+   ============================================================ */
+
+html, body {
+  width: 480px;
+  min-width: 480px;
+  height: 600px;
+  margin: 0;
+  overflow: hidden;
+  background: #f7f7f4;
+  color: #141413;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Text utility classes */
+.text-muted { color: #666660; }
+.text-center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.tracked { letter-spacing: -0.03em; }
+
+/* ============================================================
+   App shell: Header + Tab Bar + Scrollable main
+   ============================================================ */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #d4d4cc;
+  background: #f7f7f4;
+}
+
+.app-header .logo { display: flex; align-items: center; gap: 10px; }
+
+.app-logo-circle {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: #fdf16a;
+  border: 1.5px solid #141413;
+  box-shadow: 3px 3px 0 #141413;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #141413;
+}
+
+.app-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: #141413;
+}
+
+.app-header .status-pill {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #eeeeea;
+  border: 1.5px solid #141413;
+  box-shadow: 1.5px 1.5px 0 #141413;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.app-header .status-pill.healthy { background: #fdf16a; color: #141413; border-color: #141413; box-shadow: 1.5px 1.5px 0 #141413; }
+.app-header .status-pill.offline { background: #ffc6c4; color: #8f1d18; border-color: #141413; box-shadow: 1.5px 1.5px 0 #141413; }
+.app-header .status-pill.degraded { background: #eeeeea; color: #141413; border-color: #d4d4cc; box-shadow: none; }
+
+/* Tab bar: 4 pills in a single row */
+.app-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  background: #eeeeea;
+  border: 1.5px solid #141413;
+  border-radius: 9999px;
+  padding: 4px;
+  margin: 12px 16px 0;
+}
+
+.app-tab {
+  padding: 8px 0;
+  background: none;
+  border: none;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #141413;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms, background 150ms;
+}
+
+.app-tab:hover { color: #fdf16a; }
+.app-tab.active {
+  background: #141413;
+  color: #ffffff;
+}
+
+/* ============================================================
+   Panels — ONLY the active panel is visible
+   ============================================================ */
+
+.app-panel {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  animation: panelIn 180ms ease-out;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.app-panel.active { display: flex; }
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   1) TAB (Live page shield) panel
+   ============================================================ */
+
+.app-panel.tab { display: flex; } /* force visible when active */
+
+.app-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 16px;
+}
+
+.app-hero-text {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #141413;
+}
+
+.app-sticker-pill {
+  background: #ffc6c4;
+  color: #8f1d18;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1.5px solid #141413;
+  box-shadow: 1px 1px 0 #141413;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.app-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.app-stat-card {
+  background: #eeeeea;
+  border: 1.5px solid #d4d4cc;
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.app-stat-card .label {
+  font-size: 10px;
+  color: #666660;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.app-stat-card .value {
+  font-size: 22px;
+  font-weight: 800;
+  font-family: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #141413;
+}
+
+.app-stat-card .value.blocked { color: #8f1d18; }
+.app-stat-card .value.caution { color: #141413; }
+.app-stat-card .value.clear { color: #165229; }
+
+.app-empty-state {
+  background: #ffffff;
+  border: 1.5px solid #d4d4cc;
+  border-radius: 18px;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.app-empty-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fdf16a;
+  border: 1.5px solid #141413;
+  border-radius: 9999px;
+  color: #141413;
+  font-size: 20px;
+}
+
+.app-empty-icon svg { width: 24px; height: 24px; }
+
+.app-empty-text {
+  color: #666660;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.app-cta { width: 100%; padding: 10px; border: none; border-radius: 9999px; font-weight: 600; font-size: 13px; cursor: pointer; background: #141413; color: #ffffff; }
+
+/* ============================================================
+   2) CHECK (Manual UPI Analysis) panel
+   ============================================================ */
+
+.app-panel.check { display: flex; }
+
+.app-quick-row { display: flex; gap: 8px; margin: 8px 0; }
+
+.app-quick-input {
+  flex: 1;
+  height: 38px;
+  border: 1.5px solid #d4d4cc;
+  border-radius: 9999px;
+  background: #ffffff;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #141413;
+  font-family: "Inter", sans-serif;
+  box-shadow: 1px 1px 0 #d4d4cc;
+}
+
+.app-cta-analyze {
+  flex: 0 0 120px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 9999px;
+  background: #141413;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.app-forensic-card {
+  background: #ffffff;
+  border: 1.5px solid #141413;
+  border-radius: 18px;
+  box-shadow: 3px 3px 0 #141413;
+  padding: 16px;
+  margin: 8px 0;
+}
+
+.app-field-row { margin: 8px 0; }
+
+.app-field-label {
+  font-size: 10px;
+  color: #666660;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.app-field-value { font-size: 14px; color: #141413; margin-bottom: 4px; }
+
+.app-field-value .mono { font-family: "Cascadia Code", monospace; color: #141413; }
+
+.app-striped-pn {
+  background: #eeeeea;
+  border: 1px solid #d4d4cc;
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin: 8px 0;
+  font-size: 12px;
+  color: #ffc6c4;
+}
+
+.app-risk-line { display: flex; gap: 8px; margin: 6px 0; font-size: 12px; }
+
+.app-risk-pill {
+  padding: 2px 6px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.app-risk-pill.blocked { background: #ffc6c4; color: #8f1d18; }
+.app-risk-pill.caution { background: #fdf16a; color: #141413; }
+.app-risk-pill.allow { background: #d8f2de; color: #165229; }
+
+.app-ml-status { margin: 8px 0; font-size: 12px; color: #666660; }
+
+.app-ml-waterfall .bar-pill { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; margin-right: 3px; }
+
+.app-ml-waterfall .bar-up { background: #fdf16a; color: #141413; }
+.app-ml-waterfall .bar-down { background: #d8f2de; color: #165229; }
+
+.app-ml-waterfall .track { background: #eeeeea; border-radius: 9999px; padding: 1px; display: inline-flex; align-items: center; gap: 2px; flex: 1; }
+
+.app-action-row { margin: 12px 0; display: flex; justify-content: flex-end; gap: 6px; }
+
+.app-action-btn {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.app-action-btn.blocked { background: #ffc6c4; color: #8f1d18; border: 1.5px solid #141413; box-shadow: 2px 2px 0 #141413; }
+.app-action-btn.dossier { background: #eeeeea; color: #141413; border: 1px solid #d4d4cc; }
+
+/* ============================================================
+   3) FEED (Threat Feed) panel
+   ============================================================ */
+
+.app-panel.feed { display: flex; }
+
+.app-feed-header { font-size: 14px; font-weight: 600; color: #141413; margin: 8px 0; }
+
+.app-feed-item {
+  background: #eeeeea;
+  border: 1px solid #d4d4cc;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 4px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.app-feed-item .vpa { font-family: "Cascadia Code", monospace; color: #141413; font-size: 12px; }
+
+.app-feed-item .category {
+  padding: 2px 6px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.category-blocked { background: #ffc6c4; color: #8f1d18; }
+.category-caution { background: #fdf16a; color: #141413; }
+.category-safe { background: #d8f2de; color: #165229; }
+
+/* ============================================================
+   4) SETTINGS panel
+   ============================================================ */
+
+.app-panel.settings { display: flex; }
+
+.app-settings-card {
+  background: #ffffff;
+  border: 1.5px solid #d4d4cc;
+  border-radius: 18px;
+  padding: 16px;
+  margin: 8px 0;
+}
+
+.app-settings-card h4 {
+  font-size: 12px;
+  color: #666660;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.app-setting-row { margin: 6px 0; }
+
+.app-setting-row label {
+  display: block;
+  font-size: 10px;
+  color: #666660;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.app-setting-row input {
+  width: 100%;
+  padding: 8px;
+  background: #e9eae5;
+  border: 1.5px solid #d4d4cc;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #141413;
+  font-family: "Inter", sans-serif;
+}
+
+.app-setting-row input:focus { outline: none; border-color: #fdf16a; }
+
+.app-test-conn {
+  width: 100%;
+  padding: 10px;
+  background: #fdf16a;
+  color: #141413;
+  border: 1.5px solid #141413;
+  box-shadow: 3px 3px 0 #141413;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  margin: 8px 0;
+}
+
+/* Developer Demo Simulator card */
+.app-demo-card {
+  background: #f7f7f4;
+  border: 1.5px dashed #141413;
+  border-radius: 18px;
+  padding: 16px;
+  margin: 8px 0;
+}
+
+.app-demo-card .demo-badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 3px 10px;
+  background: #fdf16a;
+  border: 1.5px solid #141413;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #141413;
+  margin-bottom: 8px;
+}
+
+.app-demo-card input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  border: 1.5px solid #d4d4cc;
+  border-radius: 4px;
+  appearance: none;
+  position: relative;
+}
+
+.app-demo-card input[type="checkbox"]:checked { border-color: #fdf16a; }
+
+.app-demo-card input[type="checkbox"]:checked::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #fdf16a;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+}
+
+/* ============================================================
+   Common buttons (reused across panels)
+   ============================================================ */
+
+.app-btn-full {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 150ms;
+}
+
+.app-btn-full.primary { background: #141413; color: #ffffff; border: 1.5px solid #141413; box-shadow: 3px 3px 0 #141413; }
+.app-btn-full.primary:hover { opacity: 0.9; }
+
+.app-btn-full.secondary { background: #eeeeea; color: #141413; border: 1px solid #d4d4cc; }
+
+.app-btn-full.danger { background: #ffc6c4; color: #8f1d18; border: 1.5px solid #141413; box-shadow: 2px 2px 0 #141413; }
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
